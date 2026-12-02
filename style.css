@@ -286,3 +286,7 @@ a{color:#c4000f;}
 .chip-stopped{color:#a9a9a2; border-color:rgba(255,255,255,.2);}
 .spec-foot{display:flex; justify-content:space-between; gap:14px; border-top:1px solid rgba(255,255,255,.25); margin-top:26px; padding-top:14px; font-family:var(--mono); font-size:10px !important; letter-spacing:.24em; color:#9a9a92;}
 @media (max-width:640px){ .spec-en-huge{font-size:84px;} .spec-hero{max-height:60vh;} }
+
+/* ===== v13 : huge name specificity fix ===== */
+#specDetail h3.spec-en-huge{font-size:clamp(72px,15vw,132px);}
+@media (max-width:640px){ #specDetail h3.spec-en-huge{font-size:84px;} }
