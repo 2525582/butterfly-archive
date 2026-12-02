@@ -112,16 +112,19 @@ function openSpecimen(id) {
       '<p class="label-cell-body">' + r[1] + "</p></div>";
   }).join("");
   detail.innerHTML =
-    '<span class="pin"></span>' +
-    '<button class="close-spec close-spec-dark" id="closeSpec">標本一覧に戻る</button>' +
-    '<div class="spec-detail-head">' +
-    '<img src="' + c.img + '" alt="' + c.name + '">' +
-    '<div><p class="spec-no spec-no-dark">' + c.no + " — " + c.en + "</p>" +
-    '<h3 class="spec-name-dark">' + c.name + "</h3>" +
-    '<p class="spec-role" style="color:' + c.ui + '">' + c.role + "</p>" +
-    '<p class="spec-catch-big spec-catch-dark">' + c.catch + "</p>" +
-    '<p class="spec-status ' + (c.stopped ? "status-stopped" : "status-alive") + '">状態：' + c.status + "</p></div></div>" +
-    '<div class="label-grid">' + cellsHtml + "</div>";
+    '<button class="back-link" id="closeSpec">&larr; BACK TO SPECIMENS <span>/ 標本一覧に戻る</span></button>' +
+    '<div class="spec-hero-wrap"><span class="pin"></span><img class="spec-hero" src="' + c.img + '" alt="' + c.name + '"></div>' +
+    '<p class="spec-eyebrow">' + c.no + ' — SPECIMEN RECORD</p>' +
+    '<p class="spec-jp">' + c.name + '</p>' +
+    '<h3 class="spec-en-huge">' + c.en + '</h3>' +
+    '<p class="spec-theme-line">THEME — ' + (c.id === "alma" ? "#A6D923" : "#B8CDEB") + '</p>' +
+    '<p class="spec-catch-bar">' + c.catch + '</p>' +
+    '<div class="chip-row">' +
+    '<span class="chip">' + c.role.split(" — ")[0] + '</span>' +
+    '<span class="chip">' + c.no.replace("SPECIMEN ", "") + '</span>' +
+    '<span class="chip ' + (c.stopped ? "chip-stopped" : "") + '">' + c.status + '</span></div>' +
+    '<div class="label-grid">' + cellsHtml + "</div>" +
+    '<p class="spec-foot">BUTTERFLY SPECIMEN ROOM <span>' + c.no + '</span></p>';
   showScreen("specimen");
   document.getElementById("closeSpec").addEventListener("click", function () {
     playWipe("#0b100c", function () { showScreen("specimens"); }, true);
