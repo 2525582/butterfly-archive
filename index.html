@@ -1,204 +1,139 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08090b">
-  <meta name="description" content="アルマとノエルの専用アーカイブ。蝶の双子の記録。">
-  <title>BUTTERFLY ARCHIVE — アルマとノエル</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b100c">
+<meta name="description" content="蝶の標本室。双子の姉妹アルマとノエルの標本記録。">
+<title>蝶の標本室 — アルマとノエル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Shippori+Mincho:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
-  <div class="intro" id="introOverlay" aria-hidden="true">
-    <div class="intro-inner">
-      <p class="intro-line l1">BUTTERFLY ARCHIVE — TWIN RECORD SYSTEM</p>
-      <p class="intro-line l2">ACCESSING RECORDS ...</p>
-      <div class="intro-log" aria-hidden="true">
-        <p>LOADING TWIN RECORDS .......... OK</p>
-        <p>LOADING BUTTERFLY DATA ........ OK</p>
-        <p>RESTORING AFTERIMAGES ......... OK</p>
+
+<!-- COVER : SPECIMEN CASE -->
+<div id="cover">
+  <p class="case-no">CASE No. 003-004 — TWIN SPECIMENS</p>
+  <div class="wings" aria-hidden="true">
+    <div class="wing wing-left"></div>
+    <div class="wing-body"></div>
+    <div class="wing wing-right"></div>
+  </div>
+  <h1 class="cover-title">蝶の標本室</h1>
+  <p class="cover-en">BUTTERFLY SPECIMEN ROOM</p>
+  <p class="cover-lead">ここには、双子の蝶が二頭だけ収められている。<br>一頭は今も鮮やかに、一頭の記録は3年前に止まったまま。</p>
+  <div class="cover-actions">
+    <button class="wing-btn wing-btn-alma" data-open-char="alma">左の羽 — アルマの標本</button>
+    <button class="enter-room" id="enterBtn">標本室に入る</button>
+    <button class="wing-btn wing-btn-noel" data-open-char="noel">右の羽 — ノエルの標本</button>
+  </div>
+  <p class="cover-note">このサイトは、双子の姉妹アルマとノエルについて説明する専用の標本室です。</p>
+</div>
+
+<!-- ROOM -->
+<div id="room" hidden>
+  <header class="room-header">
+    <div class="room-title">
+      <span class="room-title-jp">蝶の標本室</span>
+      <span class="room-title-en">SPECIMEN ROOM — ALMA &amp; NOEL</span>
+    </div>
+    <nav class="drawer-tabs" id="drawerTabs">
+      <button data-screen="specimens" class="tab active">標本一覧</button>
+      <button data-screen="dual" class="tab">両面記録</button>
+      <button data-screen="case" class="tab">標本ケース</button>
+      <button data-screen="about" class="tab">標本室について</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- SPECIMENS -->
+    <section class="screen active" id="screen-specimens">
+      <div class="screen-head">
+        <h2>標本一覧</h2>
+        <p>収められているのは二頭だけ。ラベルを押すと、その標本の詳しい記録が開きます。</p>
       </div>
-      <div class="intro-bar"><span></span></div>
-      <p class="intro-pct" id="introPct">0%</p>
-      <p class="intro-line l3">2 RECORDS FOUND</p>
-      <p class="intro-line l4">ONE RECORD — 3年前に停止</p>
-    </div>
-  </div>
-  <div class="noise" aria-hidden="true"></div>
-  <canvas id="dustCanvas" aria-hidden="true"></canvas>
-  <div class="scanlines" aria-hidden="true"></div>
-  <div class="site-shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="Return to entry" data-home>
-        <span class="brand-mark">B<span>/</span></span>
-        <span class="brand-copy">BUTTERFLY<small>TWIN ARCHIVE</small></span>
-      </a>
-      <div class="top-meta"><span class="status-dot"></span> ARCHIVE SYSTEM <span class="meta-divider">/</span> <span id="clock">00:00:00</span> <span class="meta-divider">/</span> <span id="syncLabel">SYNC 0%</span></div>
-      <button class="menu-trigger" id="menuTrigger" aria-label="Open navigation"><span></span><span></span></button>
-    </header>
+      <div class="specimen-pair">
+        <button class="specimen-card specimen-alma" data-open-char="alma">
+          <span class="pin"></span>
+          <img src="images/alma.jpg" alt="アルマ">
+          <span class="spec-label">
+            <span class="spec-no">SPECIMEN No.003</span>
+            <span class="spec-name">アルマ</span>
+            <span class="spec-role">THE CHOSEN — 選ばれた者</span>
+            <span class="spec-catch">「今度こそ、あなたに好きだと伝えたい。」</span>
+            <span class="spec-status status-alive">状態：現在も記録は続いている</span>
+          </span>
+        </button>
+        <div class="pair-divider" aria-hidden="true"><span></span></div>
+        <button class="specimen-card specimen-noel" data-open-char="noel">
+          <span class="pin"></span>
+          <img src="images/noel.jpg" alt="ノエル">
+          <span class="spec-label">
+            <span class="spec-no">SPECIMEN No.004</span>
+            <span class="spec-name">ノエル</span>
+            <span class="spec-role">THE FORGOTTEN — 忘れられた者</span>
+            <span class="spec-catch">「もう、誰も私を見ていない。」</span>
+            <span class="spec-status status-stopped">状態：記録は3年前で止まっている</span>
+          </span>
+        </button>
+      </div>
 
-    <main>
-      <section class="screen screen-entry is-active" id="entryScreen" aria-labelledby="entryTitle">
-        <div class="entry-bg" aria-hidden="true"><img src="images/alma.jpg" alt=""><img src="images/noel.jpg" alt=""></div>
-        <div class="entry-grid"></div>
-        <div class="entry-orbit orbit-one"></div><div class="entry-orbit orbit-two"></div>
-        <div class="entry-side-label">TWIN COLLECTION <span>—</span> VOL. 001</div>
-        <div class="entry-content">
-          <p class="eyebrow"><span class="eyebrow-line"></span> AN INDEX OF TWIN EXISTENCES</p>
-          <h1 id="entryTitle"><span class="ttl">BUTTERFLY</span><br><em><span class="ttl">ARCHIVE</span></em><span class="title-period">.</span></h1>
-          <p class="entry-description">双子として生まれ、蝶の力に運命を分けられた二人。<br>選ばれた者と、忘れられた者の記録。</p>
-          <button class="enter-button" id="enterButton"><span>ENTER THE ARCHIVE</span><b>↗</b></button>
-        </div>
-        <div class="entry-bottom"><span>EST. UNKNOWN</span><span>NO. 003 — 004</span><span>SCROLL TO EXPLORE</span></div>
-        <div class="entry-index">B—003</div>
-      </section>
+      <article class="paper-card" id="specDetail" hidden></article>
+    </section>
 
-      <section class="screen screen-index" id="indexScreen" aria-labelledby="indexTitle" aria-hidden="true">
-        <div class="section-heading">
-          <div><p class="eyebrow"><span class="eyebrow-line"></span> THE TWINS / 01</p><h2 id="indexTitle">THE <em>INDEX</em></h2></div>
-          <p class="section-note">SELECT AN EXISTENCE<br><span>記録対象を選択してください</span></p>
-        </div>
-        <div class="index-toolbar"><span id="characterCount">2 RECORDS</span><span class="toolbar-rule"></span><span>ALMA <b>/</b> NOEL</span></div>
-        <div class="character-grid" id="characterGrid"></div>
-        <footer class="screen-footer"><span>BUTTERFLY ARCHIVE</span><span>END OF INDEX</span></footer>
-      </section>
+    <!-- DUAL RECORD -->
+    <section class="screen" id="screen-dual">
+      <div class="screen-head">
+        <h2>両面記録</h2>
+        <p>同じ出来事にも、表と裏がある。表面はアルマの記録、裏面はノエルの記録。切り替えて、両方から読んでください。</p>
+      </div>
+      <div class="side-switch" role="tablist">
+        <button id="sideAlma" class="side-btn side-btn-alma active">表 — アルマの記録</button>
+        <button id="sideNoel" class="side-btn side-btn-noel">裏 — ノエルの記録</button>
+      </div>
+      <div id="dualList" class="dual-list"></div>
+    </section>
 
-      <section class="screen screen-profile" id="profileScreen" aria-hidden="true">
-        <div class="profile-topline"><span id="profileSerial">RECORD / 003</span><span>SUBJECT INFORMATION <i>—</i> TWIN RECORD</span><button id="backButton" class="back-button"><b>←</b> BACK TO INDEX</button></div>
-        <div class="profile-layout">
-          <div class="profile-visual">
-            <img class="profile-photo" id="profilePhoto" src="" alt="">
-            <div class="visual-frame"></div>
-            <div class="visual-stamp" id="profileStamp">B—003</div>
-            <div class="visual-caption">FIG. 01 <span>—</span> SUBJECT VISUAL</div>
-          </div>
-          <div class="profile-information">
-            <p class="eyebrow"><span class="eyebrow-line"></span> ARCHIVE SUBJECT</p>
-            <p class="profile-kana" id="profileReading">READING / —</p>
-            <h2 id="profileName">ALMA</h2>
-            <p class="theme-code" id="profileTheme"></p>
-            <p class="profile-quote" id="profileQuote"></p>
-            <div class="profile-tags" id="profileTags"></div>
-            <div class="detail-grid" id="detailGrid"></div>
-          </div>
-        </div>
-        <footer class="screen-footer"><span>BUTTERFLY ARCHIVE</span><span id="profileFooter">RECORD 003</span></footer>
-      </section>
+    <!-- CASE / GALLERY -->
+    <section class="screen" id="screen-case">
+      <div class="screen-head">
+        <h2>標本ケース</h2>
+        <p>二人の姿を収めたケース。写真を押すと、その子の標本記録が開きます。</p>
+      </div>
+      <div class="case-grid" id="caseGrid"></div>
+    </section>
 
-      <section class="screen screen-sub" id="relationScreen" aria-hidden="true">
-        <div class="section-heading">
-          <div><p class="eyebrow"><span class="eyebrow-line"></span> CONNECTIONS / 02</p><h2>RELATION<em>SHIP</em></h2></div>
-          <p class="section-note">WHO IS BOUND TO WHOM<br><span>関係性</span></p>
-        </div>
-        <div class="relation-wrap">
-          <div class="relation-pair">
-            <button class="relation-node" data-open="alma"><span class="rn-id">RECORD / 003</span><b>ALMA</b><small>アルマ — 選ばれた者</small></button>
-            <div class="relation-link"><span>TWIN SISTERS</span><i>双子の姉妹</i></div>
-            <button class="relation-node" data-open="noel"><span class="rn-id">RECORD / 004</span><b>NOEL</b><small>ノエル — 忘れられた者</small></button>
-            <p class="relation-note">蝶の力を分け合った双子。幼い頃は誰よりも仲が良かったが、力の成長に差が生まれ、立場は大きく変わった。アルマは今もノエルを心から愛し、失ったことを受け入れられずにいる。ノエルは最後まで、アルマの気持ちを知ることはなかった。</p>
-          </div>
-        </div>
-        <footer class="screen-footer"><span>BUTTERFLY ARCHIVE</span><span>END OF RELATIONSHIP</span></footer>
-      </section>
+    <!-- ABOUT -->
+    <section class="screen" id="screen-about">
+      <div class="screen-head">
+        <h2>標本室について</h2>
+        <p>この部屋の成り立ちと、つながる記録について。</p>
+      </div>
+      <article class="paper-card about-card">
+        <span class="pin"></span>
+        <h3>蝶の標本室 — アルマとノエル</h3>
+        <p>ぱんだの創作キャラクター、双子の姉妹アルマとノエルについて説明する専用サイトです。全キャラまとめ「AFTERIMAGE」の中から二人の記録だけを取り出し、一つの標本室に収めました。</p>
+        <table class="label-table">
+          <tr><th>収蔵標本</th><td>2頭（アルマ No.003 ／ ノエル No.004）</td></tr>
+          <tr><th>収蔵写真</th><td>8枚（標本ケース）</td></tr>
+          <tr><th>両面記録</th><td>4つの出来事 × 表裏2面</td></tr>
+          <tr><th>管理者</th><td>ぱんだ</td></tr>
+        </table>
+        <h4>つながる記録</h4>
+        <p><a href="https://2525582.github.io/afterimage/" target="_blank" rel="noopener">CHARACTER ARCHIVE — AFTERIMAGE</a> — 全キャラまとめ。二人は RECORD 003 / 004 として記録されています。</p>
+        <p><a href="https://2525582.github.io/fragment/" target="_blank" rel="noopener">FRAGMENT — 残像の欠片</a> — ノエルが残した欠片をたどる、連携する探索の記録。</p>
+      </article>
+    </section>
+  </main>
 
-      <section class="screen screen-sub" id="quotesScreen" aria-hidden="true">
-        <div class="section-heading">
-          <div><p class="eyebrow"><span class="eyebrow-line"></span> VOICES / 03</p><h2>QUOTES<span class="title-period">.</span></h2></div>
-          <p class="section-note">WORDS LEFT BEHIND<br><span>セリフ集</span></p>
-        </div>
-        <div class="quotes-list" id="quotesList"></div>
-        <footer class="screen-footer"><span>BUTTERFLY ARCHIVE</span><span>END OF QUOTES</span></footer>
-      </section>
+  <footer class="room-footer">
+    <p>蝶の標本室 — BUTTERFLY SPECIMEN ROOM</p>
+    <p>Created by ぱんだ</p>
+  </footer>
+</div>
 
-      <section class="screen screen-sub" id="galleryScreen" aria-hidden="true">
-        <div class="section-heading">
-          <div><p class="eyebrow"><span class="eyebrow-line"></span> VISUAL RECORDS / 04</p><h2>GALL<em>ERY</em></h2></div>
-          <p class="section-note">EVERY FACE ON RECORD<br><span>ギャラリー</span></p>
-        </div>
-        <div class="gallery-grid" id="galleryGrid"></div>
-        <footer class="screen-footer"><span>BUTTERFLY ARCHIVE</span><span>END OF GALLERY</span></footer>
-      </section>
-
-      <section class="screen screen-sub" id="worldScreen" aria-hidden="true">
-        <div class="section-heading">
-          <div><p class="eyebrow"><span class="eyebrow-line"></span> THE WORLD / 05</p><h2>WO<em>RLD</em></h2></div>
-          <p class="section-note">STORY OF THE BUTTERFLY<br><span>世界観と物語</span></p>
-        </div>
-        <div class="world-body">
-          <p class="world-lead">蝶が象徴する世界。<br>力は、分け合うものだったはずなのに。</p>
-          <div class="world-sec">
-            <h3>THE BUTTERFLY / 蝶の力</h3>
-            <p>この世界では「蝶」が象徴とされる。蝶の力は人を魅せ、感情や気配を伝え、時に空間さえ彩る。その力を生まれながらに持つ存在は、特別な存在として扱われる。アルマとノエルは、その力を分け合うようにして双子として生まれた。</p>
-          </div>
-          <div class="world-sec">
-            <h3>GENERATED / 生成</h3>
-            <p>アルマとノエルは、双子として「生成」された存在。幼い頃、2人は誰よりも仲が良く、いつも一緒に過ごしていた。ノエルは蝶の力によって周囲から愛され、明るく人懐っこい少女だった。</p>
-          </div>
-          <div class="world-sec">
-            <h3>TIMELINE / 二人の物語</h3>
-            <div class="timeline">
-              <div class="tl-item"><span class="tl-when">幼少期</span><p>ノエルは蝶の力によって周囲から愛され、アルマと穏やかな日々を過ごしていた。何をするにも一緒だった双子の日々。</p></div>
-              <div class="tl-item"><span class="tl-when">変化</span><p>アルマの力だけが異常なほど成長し、ノエルの力は弱まっていく。周囲は次第にノエルを遠ざけるようになり、ノエルは気持ちを表に出すことが少なくなっていった。</p></div>
-              <div class="tl-item"><span class="tl-when">距離</span><p>アルマはノエルのことが大好きだったのに、大切な相手ほど素直になれず、気持ちを伝えることができないままだった。</p></div>
-              <div class="tl-item"><span class="tl-when">3年前</span><p>ノエルが死亡。かつて愛されていた少女は、周囲から忘れられたような存在になって、その生涯を閉じた。アルマの気持ちを、最後まで知ることはなかった。</p></div>
-              <div class="tl-item"><span class="tl-when">現在</span><p>アルマは世界でも屈指の力を持つ存在になった。今もノエルを心から愛し、失ったことを受け入れられず、伝えられなかった言葉への後悔を抱え続けている。</p></div>
-            </div>
-          </div>
-          <div class="world-sec">
-            <h3>TERMS / 用語</h3>
-            <div class="terms">
-              <div class="term"><b>蝶の力</b><p>蝶を生み出し操る力。感情や気配を感じ取ることもできる。</p></div>
-              <div class="term"><b>鱗粉</b><p>蝶の鱗粉を使った幻惑や、感覚への干渉。アルマの得意技。</p></div>
-              <div class="term"><b>生成</b><p>アルマとノエルが生まれた方法。双子として作られた。</p></div>
-              <div class="term"><b>残像</b><p>存在した証として残るもの。忘れられても、記録は残り続ける。</p></div>
-            </div>
-          </div>
-        </div>
-        <footer class="screen-footer"><span>BUTTERFLY ARCHIVE</span><span>END OF WORLD</span></footer>
-      </section>
-
-      <section class="screen screen-sub" id="aboutScreen" aria-hidden="true">
-        <div class="section-heading">
-          <div><p class="eyebrow"><span class="eyebrow-line"></span> ABOUT THIS ARCHIVE / 06</p><h2>AB<em>OUT</em></h2></div>
-          <p class="section-note">WHAT IS BUTTERFLY ARCHIVE<br><span>このサイトについて</span></p>
-        </div>
-        <div class="about-body">
-          <p class="about-lead">BUTTERFLY ARCHIVE — アルマとノエル</p>
-          <p class="about-text">ぱんだの創作キャラクター、双子の姉妹アルマとノエルについて説明する専用アーカイブ。全キャラまとめ「AFTERIMAGE」の中から、二人の記録だけを取り出して深く掘り下げた姉妹サイトです。</p>
-          <p class="about-note">関連記録 — 全キャラまとめ：<a class="about-link" href="https://2525582.github.io/afterimage/" target="_blank" rel="noopener">CHARACTER ARCHIVE — AFTERIMAGE を開く</a></p>
-          <p class="about-note">関連記録 — ノエルが残した欠片をたどる探索の記録：<a class="about-link" href="https://2525582.github.io/fragment/" target="_blank" rel="noopener">FRAGMENT を開く</a></p>
-          <div class="about-stats">
-            <div><span>RECORDS</span><b>2</b></div>
-            <div><span>ARCHIVE SYNC</span><b id="aboutSync">0%</b></div>
-            <div><span>FRAMES</span><b>8</b></div>
-            <div><span>AUTHOR</span><b>ぱんだ</b></div>
-          </div>
-          <button class="reset-button" id="resetViewed">RESET VIEWED — 見た記録をリセット</button>
-          <p class="about-note">キャラを開くと SYNC が上がります。2人とも見ると 100% — COMPLETE。</p>
-        </div>
-        <footer class="screen-footer"><span>BUTTERFLY ARCHIVE</span><span>END OF ABOUT</span></footer>
-      </section>
-    </main>
-    <div class="transition-wipe" id="transitionWipe" aria-hidden="true"></div>
-
-    <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
-      <button class="menu-close" id="menuClose">CLOSE ×</button>
-      <p class="menu-head">TWIN ARCHIVE SYSTEM — SELECT A FILE</p>
-      <nav>
-        <button data-nav="entry"><span class="m-num">00</span><span class="m-main">TOP<small>トップ画面</small></span><span class="m-meta">START</span><span class="m-tag">OPEN</span></button>
-        <button data-nav="index"><span class="m-num">01</span><span class="m-main">CHARACTER INDEX<small>キャラ一覧</small></span><span class="m-meta">2 RECORDS</span><span class="m-tag">OPEN</span></button>
-        <button data-nav="relation"><span class="m-num">02</span><span class="m-main">RELATIONSHIP<small>相関図</small></span><span class="m-meta">1 PAIR</span><span class="m-tag">OPEN</span></button>
-        <button data-nav="quotes"><span class="m-num">03</span><span class="m-main">QUOTES<small>セリフ集</small></span><span class="m-meta">2 VOICES</span><span class="m-tag">OPEN</span></button>
-        <button data-nav="gallery"><span class="m-num">04</span><span class="m-main">GALLERY<small>ギャラリー</small></span><span class="m-meta">8 FRAMES</span><span class="m-tag">OPEN</span></button>
-        <button data-nav="world"><span class="m-num">05</span><span class="m-main">WORLD<small>世界観と物語</small></span><span class="m-meta">READ</span><span class="m-tag">OPEN</span></button>
-        <button data-nav="about"><span class="m-num">06</span><span class="m-main">ABOUT<small>このサイトについて</small></span><span class="m-meta">INFO</span><span class="m-tag">OPEN</span></button>
-      </nav>
-      <p class="menu-foot">BUTTERFLY ARCHIVE / TWIN SYSTEM — SYNC <span id="menuSync">0%</span></p>
-    </div>
-  </div>
-  <script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>

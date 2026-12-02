@@ -1,215 +1,165 @@
-var characters = [
-  {
-    id: "alma", name: "ALMA", jp: "アルマ", reading: "アルマ",
-    record: "RECORD / 003", stamp: "B—003", role: "THE CHOSEN", roleJp: "選ばれた者",
-    color: "#A6D923", img: "images/alma.jpg",
-    quote: "「今度こそ、あなたに好きだと伝えたい。」",
-    tags: ["双子の姉妹", "蝶の力", "THE CHOSEN", "世界でも屈指の力"],
-    fields: [
-      ["APPEARANCE / 外見", "鮮やかな赤髪の少女。蝶モチーフの装飾を好み、華やかで目を引く雰囲気。ノエルの話題になると途端に寂しげな表情を見せる。"],
-      ["PERSONALITY / 性格", "プライドが高く負けず嫌い。実力に自信があり弱みを見せない。ノエルのことになると途端に不器用になる。大切な相手ほど素直になれず、後悔を抱え続けている。"],
-      ["BACKGROUND / 背景", "ノエルと双子として「生成」された存在。蝶の力がノエルだけ弱まり、対照的にアルマだけが強くなっていった。やがてノエルは周囲から遠ざけられ、アルマは力を持つ者として扱われるように。本当はノエルのことが大好きだったが、気持ちを伝えられず今では深く後悔している。"],
-      ["ABILITY / 能力", "蝶の力を操る能力。蝶の鱗粉を利用した幻惑や感覚への干渉、空間を彩るような光の操作。世界でも屈指の力を持つ存在。"],
-      ["LIKES / 好き", "ノエル、蝶、綺麗なもの、自分を認めてくれる人、ノエルと過ごした思い出。"],
-      ["DISLIKES / 苦手", "ノエルを傷つけるもの、弱い自分、後悔すること、過去を変えられない現実、自分の気持ちに気づけなかったあの日。"],
-      ["RELATION / 関係", "ノエルとは双子の姉妹。幼い頃は誰よりも仲が良かった。力の成長に差が生まれ立場は大きく変わったが、今でもノエルを心から愛し、失ったことを受け入れられずにいる。叶うことならもう一度一緒に過ごしたいと願っている。"],
-      ["THEME COLOR / テーマカラー", "#A6D923 — 鮮やかな蝶の緑"]
+var characters = {
+  alma: {
+    id: "alma", no: "SPECIMEN No.003", name: "アルマ", en: "ALMA",
+    role: "THE CHOSEN — 選ばれた者", color: "#7fae1e",
+    img: "images/alma.jpg",
+    catch: "「今度こそ、あなたに好きだと伝えたい。」",
+    status: "現在も記録は続いている",
+    rows: [
+      ["外見", "鮮やかな赤髪の少女。蝶モチーフの装飾を好み、華やかで目を引く雰囲気。ノエルの話題になると途端に寂しげな表情を見せる。"],
+      ["性格", "プライドが高く負けず嫌い。実力に自信があり弱みを見せない。ノエルのことになると途端に不器用になる。大切な相手ほど素直になれず、後悔を抱え続けている。"],
+      ["背景", "ノエルと双子として「生成」された存在。蝶の力がノエルだけ弱まり、対照的にアルマだけが強くなっていった。やがてノエルは周囲から遠ざけられ、アルマは力を持つ者として扱われるように。本当はノエルのことが大好きだったが、気持ちを伝えられず今では深く後悔している。"],
+      ["能力", "蝶の力を操る能力。蝶の鱗粉を利用した幻惑や感覚への干渉、空間を彩るような光の操作。世界でも屈指の力を持つ存在。"],
+      ["好き", "ノエル、蝶、綺麗なもの、自分を認めてくれる人、ノエルと過ごした思い出。"],
+      ["苦手", "ノエルを傷つけるもの、弱い自分、後悔すること、過去を変えられない現実、自分の気持ちに気づけなかったあの日。"],
+      ["関係", "ノエルとは双子の姉妹。幼い頃は誰よりも仲が良かった。力の成長に差が生まれ立場は大きく変わったが、今でもノエルを心から愛し、失ったことを受け入れられずにいる。叶うことならもう一度一緒に過ごしたいと願っている。"],
+      ["テーマカラー", "#A6D923 — 鮮やかな蝶の緑"],
+      ["現在の状態", "世界でも屈指の力を持つ存在として、現在も記録は続いている。"]
     ]
   },
-  {
-    id: "noel", name: "NOEL", jp: "ノエル", reading: "ノエル",
-    record: "RECORD / 004", stamp: "B—004", role: "THE FORGOTTEN", roleJp: "忘れられた者",
-    color: "#B8CDEB", img: "images/noel.jpg",
-    quote: "「もう、誰も私を見ていない。」",
-    tags: ["双子の姉妹", "蝶の象徴", "THE FORGOTTEN", "3年前に死亡"],
-    fields: [
-      ["APPEARANCE / 外見", "美しい白髪の少女。儚げで静かな雰囲気で、どこか現実離れした印象。蝶を象徴する存在として生まれたが、力を失ってからは周囲からも忘れられたような存在に。"],
-      ["PERSONALITY / 性格", "物静かで儚げ。感情を表に出すことが少なく基本無表情。かつては明るく人懐っこかったが、周囲から距離を置かれるようになってからは気持ちを表現しなくなった。"],
-      ["BACKGROUND / 背景", "アルマと双子として「生成」された存在。蝶の力を持って生まれ、幼少期はその力で周囲から愛されていた。アルマの力が成長する一方でノエルの力は弱まり、周囲は次第にノエルを遠ざけるように。かつては幸せだったが、3年前にすでに死亡している。"],
-      ["ABILITY / 能力", "蝶を象徴する力。かつては蝶を生み出し自由に操り、蝶を通じて周囲の感情や気配を感じ取ることもできた。力の衰退とともに能力の大半を失い、現在どこまで残っているかは不明。"],
-      ["LIKES / 好き", "アルマ、一緒に過ごした穏やかな時間、蝶、静かな場所、花。"],
-      ["DISLIKES / 苦手", "争い、誰かに嫌われること、孤独、周囲からの視線、変わってしまった日常。"],
-      ["RELATION / 関係", "アルマとは双子の姉妹。幼い頃は互いに支え合い何をするにも一緒だった。アルマのことを大切に思っていたが、力が弱まってからは距離を感じるように。アルマが自分にどのような感情を抱いていたのか、最後まで知ることはなかった。"],
-      ["THEME COLOR / テーマカラー", "#B8CDEB — 静かな蝶の水色"]
+  noel: {
+    id: "noel", no: "SPECIMEN No.004", name: "ノエル", en: "NOEL",
+    role: "THE FORGOTTEN — 忘れられた者", color: "#7d9cc4",
+    img: "images/noel.jpg",
+    catch: "「もう、誰も私を見ていない。」",
+    status: "記録は3年前で止まっている",
+    stopped: true,
+    rows: [
+      ["外見", "美しい白髪の少女。儚げで静かな雰囲気で、どこか現実離れした印象。蝶を象徴する存在として生まれたが、力を失ってからは周囲からも忘れられたような存在に。"],
+      ["性格", "物静かで儚げ。感情を表に出すことが少なく基本無表情。かつては明るく人懐っこかったが、周囲から距離を置かれるようになってからは気持ちを表現しなくなった。"],
+      ["背景", "アルマと双子として「生成」された存在。蝶の力を持って生まれ、幼少期はその力で周囲から愛されていた。アルマの力が成長する一方でノエルの力は弱まり、周囲は次第にノエルを遠ざけるように。かつては幸せだったが、3年前にすでに死亡している。"],
+      ["能力", "蝶を象徴する力。かつては蝶を生み出し自由に操り、蝶を通じて周囲の感情や気配を感じ取ることもできた。力の衰退とともに能力の大半を失い、現在どこまで残っているかは不明。"],
+      ["好き", "アルマ、一緒に過ごした穏やかな時間、蝶、静かな場所、花。"],
+      ["苦手", "争い、誰かに嫌われること、孤独、周囲からの視線、変わってしまった日常。"],
+      ["関係", "アルマとは双子の姉妹。幼い頃は互いに支え合い何をするにも一緒だった。アルマのことを大切に思っていたが、力が弱まってからは距離を感じるように。アルマが自分にどのような感情を抱いていたのか、最後まで知ることはなかった。"],
+      ["テーマカラー", "#B8CDEB — 静かな蝶の水色"],
+      ["現在の状態", "—— 記録停止。3年前より先の記入はない。"]
     ]
+  }
+};
+
+var dualEpisodes = [
+  {
+    title: "第一の出来事 — 生成と幼少期",
+    alma: "生まれたときから、隣にはいつもノエルがいた。何をするにも一緒で、支え合うのが当たり前だった。あの頃の私は、ずっとこのままが続くと思っていた。",
+    noel: "生まれたときから、隣にはいつもアルマがいた。蝶の力で周りに愛されて、毎日が穏やかで幸せだった。アルマと過ごす時間が、何より好きだった。"
+  },
+  {
+    title: "第二の出来事 — 力の偏り",
+    alma: "私の力だけが、どんどん強くなっていった。周りは私を持ち上げ、ノエルから離れていく。止められなかった。強くなることが、ノエルを遠ざけているなんて、認めたくなかった。",
+    noel: "私の蝶は、少しずつ飛べなくなっていった。みんなの視線が、私を通り過ぎるようになった。嫌われるのが怖くて、孤独が怖くて、だんだん何も言えなくなった。"
+  },
+  {
+    title: "第三の出来事 — 伝えられなかった言葉",
+    alma: "大好きだった。誰よりも。なのに、大切な相手ほど素直になれないのが私だった。伝えるべき言葉は、いつも喉のところで止まった。今も、その言葉だけが残っている。「今度こそ、あなたに好きだと伝えたい。」",
+    noel: "アルマが私をどう思っていたのか、最後まで分からなかった。距離ができた理由も、聞けないままだった。ただ、変わってしまった日常の中で、静かに消えていくのを感じていた。「もう、誰も私を見ていない。」"
+  },
+  {
+    title: "第四の出来事 — 3年前、そして現在",
+    alma: "ノエルを失ってから、3年が経った。私は世界でも屈指の力を持つ存在になったけれど、後悔だけは消えない。叶うことなら、もう一度一緒に過ごしたい。その願いが、この標本室にノエルの記録を残し続けている。",
+    noel: null
   }
 ];
 
 var galleryItems = [
-  { src: "images/alma.jpg", name: "ALMA", cap: "アルマ — 記録写真", char: "alma" },
-  { src: "images/noel.jpg", name: "NOEL", cap: "ノエル — 記録写真", char: "noel" },
-  { src: "images/alma_portrait.jpg", name: "ALMA", cap: "アルマ — 立ち姿", char: "alma" },
-  { src: "images/noel_portrait.jpg", name: "NOEL", cap: "ノエル — 立ち姿", char: "noel" },
-  { src: "images/alma_lie.jpg", name: "ALMA", cap: "アルマ — 静かな時間", char: "alma" },
-  { src: "images/noel_tv1.jpg", name: "NOEL", cap: "ノエル — テレビの前 1", char: "noel" },
-  { src: "images/noel_tv2.jpg", name: "NOEL", cap: "ノエル — テレビの前 2", char: "noel" },
-  { src: "images/noel_tv3.jpg", name: "NOEL", cap: "ノエル — テレビの前 3", char: "noel" }
+  { src: "images/alma.jpg", cap: "アルマ — 記録写真", char: "alma" },
+  { src: "images/noel.jpg", cap: "ノエル — 記録写真", char: "noel" },
+  { src: "images/alma_portrait.jpg", cap: "アルマ — 立ち姿", char: "alma" },
+  { src: "images/noel_portrait.jpg", cap: "ノエル — 立ち姿", char: "noel" },
+  { src: "images/alma_lie.jpg", cap: "アルマ — 静かな時間", char: "alma" },
+  { src: "images/noel_tv1.jpg", cap: "ノエル — テレビの前 1", char: "noel" },
+  { src: "images/noel_tv2.jpg", cap: "ノエル — テレビの前 2", char: "noel" },
+  { src: "images/noel_tv3.jpg", cap: "ノエル — テレビの前 3", char: "noel" }
 ];
 
-var viewed = {};
-try { viewed = JSON.parse(localStorage.getItem("butterflyViewedV2") || "{}"); } catch (e) { viewed = {}; }
-
-function syncPct() {
-  var n = 0;
-  characters.forEach(function (c) { if (viewed[c.id]) n++; });
-  return Math.round(n / characters.length * 100);
-}
-function updateSync() {
-  var pct = syncPct() + "%";
-  var label = document.getElementById("syncLabel");
-  if (label) label.textContent = "SYNC " + pct;
-  var menu = document.getElementById("menuSync");
-  if (menu) menu.textContent = pct;
-  var about = document.getElementById("aboutSync");
-  if (about) about.textContent = pct;
-}
-
-var screenIds = { entry: "entryScreen", index: "indexScreen", profile: "profileScreen", relation: "relationScreen", quotes: "quotesScreen", gallery: "galleryScreen", world: "worldScreen", about: "aboutScreen" };
-
-function showScreen(key) {
-  Object.keys(screenIds).forEach(function (k) {
-    var el = document.getElementById(screenIds[k]);
-    if (el) { el.classList.toggle("is-active", k === key); el.setAttribute("aria-hidden", k === key ? "false" : "true"); }
-  });
+function enterRoom(screen, charId) {
+  document.getElementById("cover").hidden = true;
+  document.getElementById("room").hidden = false;
+  if (charId) { showScreen("specimens"); openSpecimen(charId); }
+  else if (screen) { showScreen(screen); }
   window.scrollTo(0, 0);
 }
 
-function renderCards() {
-  var grid = document.getElementById("characterGrid");
-  grid.innerHTML = "";
-  characters.forEach(function (c) {
-    var card = document.createElement("article");
-    card.className = "character-card";
-    card.style.setProperty("--accent", c.color);
-    card.innerHTML =
-      '<div class="card-art"><img class="card-image" src="' + c.img + '" alt="' + c.jp + '"></div>' +
-      '<div class="card-topline"><span>' + c.record + '</span><span>' + c.role + '</span></div>' +
-      '<div class="card-info"><p class="card-role">' + c.role + " — " + c.roleJp + '</p>' +
-      '<h3 class="card-name">' + c.name + '</h3>' +
-      '<p class="card-reading">' + c.jp + " / " + c.quote + '</p>' +
-      '<div class="card-bottom"><span>OPEN RECORD</span><span class="card-arrow">↗</span></div></div>';
-    card.addEventListener("click", function () { openProfile(c.id); });
-    grid.appendChild(card);
+function showScreen(name) {
+  document.querySelectorAll(".screen").forEach(function (s) { s.classList.remove("active"); });
+  var t = document.getElementById("screen-" + name);
+  if (t) t.classList.add("active");
+  document.querySelectorAll(".drawer-tabs .tab").forEach(function (b) {
+    b.classList.toggle("active", b.getAttribute("data-screen") === name);
   });
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function openProfile(id) {
-  var c = null;
-  characters.forEach(function (x) { if (x.id === id) c = x; });
+function openSpecimen(id) {
+  var c = characters[id];
   if (!c) return;
-  viewed[c.id] = true;
-  try { localStorage.setItem("butterflyViewedV2", JSON.stringify(viewed)); } catch (e) {}
-  updateSync();
-  document.getElementById("profileSerial").textContent = c.record;
-  document.getElementById("profileFooter").textContent = c.record.replace(" / ", " ");
-  document.getElementById("profileStamp").textContent = c.stamp;
-  var photo = document.getElementById("profilePhoto");
-  photo.src = c.img; photo.alt = c.jp;
-  document.getElementById("profileReading").textContent = "READING / " + c.reading + " — " + c.roleJp;
-  document.getElementById("profileName").innerHTML = c.name;
-  var theme = document.getElementById("profileTheme");
-  if (theme) theme.textContent = "THEME — " + c.color;
-  var quote = document.getElementById("profileQuote");
-  quote.textContent = c.quote;
-  quote.style.borderLeftColor = c.color;
-  var tags = document.getElementById("profileTags");
-  tags.innerHTML = "";
-  c.tags.forEach(function (t) {
-    var s = document.createElement("span");
-    s.className = "profile-tag"; s.textContent = t;
-    tags.appendChild(s);
+  var detail = document.getElementById("specDetail");
+  var rowsHtml = c.rows.map(function (r) {
+    return "<tr><th>" + r[0] + "</th><td>" + r[1] + "</td></tr>";
+  }).join("");
+  detail.innerHTML =
+    '<span class="pin"></span>' +
+    '<button class="close-spec" id="closeSpec">標本一覧に戻る</button>' +
+    '<div class="spec-detail-head">' +
+    '<img src="' + c.img + '" alt="' + c.name + '">' +
+    '<div><p class="spec-no">' + c.no + " — " + c.en + "</p>" +
+    '<h3>' + c.name + "</h3>" +
+    '<p class="spec-role" style="color:' + c.color + '">' + c.role + "</p>" +
+    '<p class="spec-catch-big">' + c.catch + "</p>" +
+    '<p class="spec-status ' + (c.stopped ? "status-stopped" : "status-alive") + '">状態：' + c.status + "</p></div></div>" +
+    '<table class="label-table">' + rowsHtml + "</table>";
+  detail.hidden = false;
+  document.getElementById("closeSpec").addEventListener("click", function () {
+    detail.hidden = true;
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
-  var grid = document.getElementById("detailGrid");
+  setTimeout(function () { detail.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+}
+
+var currentSide = "alma";
+function renderDual() {
+  var wrap = document.getElementById("dualList");
+  wrap.innerHTML = "";
+  dualEpisodes.forEach(function (ep) {
+    var card = document.createElement("article");
+    card.className = "paper-card dual-card dual-" + currentSide;
+    var body = ep[currentSide];
+    if (body === null) {
+      card.innerHTML = '<span class="pin"></span><h3>' + ep.title + '</h3><p class="dual-empty">—— この面に、記録はない。<br>ノエルの記録は3年前で止まっているため、この出来事の裏面は空白のまま保管されている。</p>';
+    } else {
+      card.innerHTML = '<span class="pin"></span><p class="dual-side-label">' + (currentSide === "alma" ? "表 — アルマの記録" : "裏 — ノエルの記録") + "</p><h3>" + ep.title + "</h3><p>" + body + "</p>";
+    }
+    wrap.appendChild(card);
+  });
+  document.getElementById("sideAlma").classList.toggle("active", currentSide === "alma");
+  document.getElementById("sideNoel").classList.toggle("active", currentSide === "noel");
+}
+
+function renderCase() {
+  var grid = document.getElementById("caseGrid");
   grid.innerHTML = "";
-  c.fields.forEach(function (f) {
-    var item = document.createElement("div");
-    item.className = "detail-item";
-    item.innerHTML = '<p class="detail-label"></p><p class="detail-value"></p>';
-    item.querySelector(".detail-label").textContent = f[0];
-    item.querySelector(".detail-label").style.color = c.color;
-    item.querySelector(".detail-value").textContent = f[1];
-    grid.appendChild(item);
-  });
-  showScreen("profile");
-}
-
-function renderQuotes() {
-  var list = document.getElementById("quotesList");
-  list.innerHTML = "";
-  characters.forEach(function (c) {
-    var item = document.createElement("button");
-    item.className = "quote-item";
-    item.style.setProperty("--accent", c.color);
-    item.innerHTML = '<span class="quote-id">' + c.record + " — " + c.role + '</span>' +
-      '<span class="quote-text">' + c.quote + '</span>' +
-      '<span class="quote-who">' + c.name + "<small>" + c.jp + " — " + c.roleJp + "</small></span>";
-    item.addEventListener("click", function () { openProfile(c.id); });
-    list.appendChild(item);
+  galleryItems.forEach(function (item, i) {
+    var fig = document.createElement("button");
+    fig.className = "case-item";
+    fig.innerHTML = '<span class="pin"></span><img src="' + item.src + '" alt="' + item.cap + '" loading="lazy"><span class="case-cap">' + item.cap + '<span class="case-no">FRAME ' + String(i + 1).padStart(2, "0") + "</span></span>";
+    fig.addEventListener("click", function () { showScreen("specimens"); openSpecimen(item.char); });
+    grid.appendChild(fig);
   });
 }
 
-function renderGallery() {
-  var grid = document.getElementById("galleryGrid");
-  grid.innerHTML = "";
-  galleryItems.forEach(function (item) {
-    var c = characters.find(function (x) { return x.id === item.char; });
-    var el = document.createElement("button");
-    el.className = "gallery-item";
-    el.style.setProperty("--accent", c ? c.color : "#B8CDEB");
-    el.innerHTML = '<img src="' + item.src + '" alt="' + item.cap + '" loading="lazy">' +
-      '<span class="gallery-name">' + item.name + "<small>" + item.cap + "</small></span>";
-    el.addEventListener("click", function () { openProfile(item.char); });
-    grid.appendChild(el);
-  });
-}
-
-/* intro */
-(function () {
-  var overlay = document.getElementById("introOverlay");
-  var pct = document.getElementById("introPct");
-  var n = 0;
-  var timer = setInterval(function () {
-    n += Math.floor(Math.random() * 16) + 7;
-    if (n >= 100) { n = 100; clearInterval(timer); setTimeout(function () { overlay.classList.add("done"); setTimeout(function () { overlay.style.display = "none"; }, 650); }, 250); }
-    if (pct) pct.textContent = n + "%";
-    var bar = overlay.querySelector(".intro-bar span");
-    if (bar) bar.style.width = n + "%";
-  }, 110);
-})();
-
-/* clock */
-setInterval(function () {
-  var d = new Date();
-  function p(x) { return String(x).padStart(2, "0"); }
-  var el = document.getElementById("clock");
-  if (el) el.textContent = p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
-}, 1000);
-
-/* menu */
-var menuOverlay = document.getElementById("menuOverlay");
-document.getElementById("menuTrigger").addEventListener("click", function () { menuOverlay.classList.add("open"); menuOverlay.setAttribute("aria-hidden", "false"); });
-document.getElementById("menuClose").addEventListener("click", function () { menuOverlay.classList.remove("open"); menuOverlay.setAttribute("aria-hidden", "true"); });
-menuOverlay.querySelectorAll("[data-nav]").forEach(function (btn) {
-  btn.addEventListener("click", function () {
-    menuOverlay.classList.remove("open");
-    showScreen(btn.getAttribute("data-nav"));
+document.getElementById("enterBtn").addEventListener("click", function () { enterRoom("specimens"); });
+document.querySelectorAll("[data-open-char]").forEach(function (el) {
+  el.addEventListener("click", function () {
+    var id = el.getAttribute("data-open-char");
+    if (document.getElementById("room").hidden) { enterRoom("specimens", id); }
+    else { showScreen("specimens"); openSpecimen(id); }
   });
 });
-
-/* nav */
-document.getElementById("enterButton").addEventListener("click", function () { showScreen("index"); });
-document.getElementById("backButton").addEventListener("click", function () { showScreen("index"); });
-document.querySelector("[data-home]").addEventListener("click", function (e) { e.preventDefault(); showScreen("entry"); });
-document.querySelectorAll("[data-open]").forEach(function (el) {
-  el.addEventListener("click", function () { openProfile(el.getAttribute("data-open")); });
+document.querySelectorAll(".drawer-tabs .tab").forEach(function (btn) {
+  btn.addEventListener("click", function () { showScreen(btn.getAttribute("data-screen")); });
 });
-document.getElementById("resetViewed").addEventListener("click", function () {
-  viewed = {};
-  try { localStorage.removeItem("butterflyViewedV2"); } catch (e) {}
-  updateSync();
-});
+document.getElementById("sideAlma").addEventListener("click", function () { currentSide = "alma"; renderDual(); });
+document.getElementById("sideNoel").addEventListener("click", function () { currentSide = "noel"; renderDual(); });
 
-renderCards();
-renderQuotes();
-renderGallery();
-updateSync();
+renderDual();
+renderCase();
