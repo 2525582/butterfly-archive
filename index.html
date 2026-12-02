@@ -8,14 +8,36 @@
 <title>蝶の標本室 — アルマとノエル</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Shippori+Mincho:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Shippori+Mincho:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
+<div class="intro" id="introOverlay" aria-hidden="true">
+  <div class="intro-inner">
+    <p class="intro-line">SPECIMEN ROOM — OPENING THE CASE</p>
+    <div class="intro-log">
+      <p>UNLOCKING SPECIMEN CASE ......... OK</p>
+      <p>LOADING TWIN SPECIMENS .......... OK</p>
+      <p>RESTORING PAPER LABELS .......... OK</p>
+    </div>
+    <div class="intro-bar"><span id="introBarFill"></span></div>
+    <p class="intro-pct" id="introPct">0%</p>
+    <p class="intro-line dim">2 SPECIMENS FOUND — ONE RECORD STOPPED</p>
+  </div>
+</div>
+<div class="noise" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="transition-wipe" id="transitionWipe" aria-hidden="true"></div>
+<div class="splash" id="splashOverlay" aria-hidden="true">
+  <p class="splash-meta" id="splashMeta">SPECIMEN No.003 — OPENING</p>
+  <h2 class="splash-name" id="splashName">ALMA</h2>
+  <p class="splash-sub" id="splashSub">アルマ — THE CHOSEN</p>
+</div>
 
 <!-- COVER : SPECIMEN CASE -->
 <div id="cover">
   <p class="case-no">CASE No. 003-004 — TWIN SPECIMENS</p>
+  <div class="cover-giant" aria-hidden="true">SPECIMEN</div>
   <div class="wings" aria-hidden="true">
     <div class="wing wing-left"></div>
     <div class="wing-body"></div>
@@ -38,6 +60,7 @@
     <div class="room-title">
       <span class="room-title-jp">蝶の標本室</span>
       <span class="room-title-en">SPECIMEN ROOM — ALMA &amp; NOEL</span>
+      <span class="room-meta"><span class="status-dot"></span> <span id="clock">00:00:00</span> / <span id="syncLabel">LABEL SYNC 0%</span></span>
     </div>
     <nav class="drawer-tabs" id="drawerTabs">
       <button data-screen="specimens" class="tab active">標本一覧</button>
@@ -51,7 +74,7 @@
     <!-- SPECIMENS -->
     <section class="screen active" id="screen-specimens">
       <div class="screen-head">
-        <h2>標本一覧</h2>
+        <p class="head-en">SPECIMENS</p><h2>標本一覧</h2>
         <p>収められているのは二頭だけ。ラベルを押すと、その標本の詳しい記録が開きます。</p>
       </div>
       <div class="specimen-pair">
@@ -86,7 +109,7 @@
     <!-- DUAL RECORD -->
     <section class="screen" id="screen-dual">
       <div class="screen-head">
-        <h2>両面記録</h2>
+        <p class="head-en">DUAL <em>RECORD</em></p><h2>両面記録</h2>
         <p>同じ出来事にも、表と裏がある。表面はアルマの記録、裏面はノエルの記録。切り替えて、両方から読んでください。</p>
       </div>
       <div class="side-switch" role="tablist">
@@ -99,7 +122,7 @@
     <!-- CASE / GALLERY -->
     <section class="screen" id="screen-case">
       <div class="screen-head">
-        <h2>標本ケース</h2>
+        <p class="head-en">SPECIMEN <em>CASE</em></p><h2>標本ケース</h2>
         <p>二人の姿を収めたケース。写真を押すと、その子の標本記録が開きます。</p>
       </div>
       <div class="case-grid" id="caseGrid"></div>
@@ -108,7 +131,7 @@
     <!-- ABOUT -->
     <section class="screen" id="screen-about">
       <div class="screen-head">
-        <h2>標本室について</h2>
+        <p class="head-en">ABOUT <em>THE ROOM</em></p><h2>標本室について</h2>
         <p>この部屋の成り立ちと、つながる記録について。</p>
       </div>
       <article class="paper-card about-card">
@@ -134,6 +157,6 @@
   </footer>
 </div>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

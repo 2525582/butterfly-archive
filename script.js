@@ -93,6 +93,9 @@ function showScreen(name) {
 function openSpecimen(id) {
   var c = characters[id];
   if (!c) return;
+  viewedMap[id] = true;
+  try { localStorage.setItem("butterflySpecimenViewedV5", JSON.stringify(viewedMap)); } catch (e) {}
+  updateSync();
   var detail = document.getElementById("specDetail");
   var rowsHtml = c.rows.map(function (r) {
     return "<tr><th>" + r[0] + "</th><td>" + r[1] + "</td></tr>";
@@ -110,8 +113,7 @@ function openSpecimen(id) {
     '<table class="label-table">' + rowsHtml + "</table>";
   detail.hidden = false;
   document.getElementById("closeSpec").addEventListener("click", function () {
-    detail.hidden = true;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    playWipe("#0b100c", function () { detail.hidden = true; window.scrollTo(0, 0); }, true);
   });
   setTimeout(function () { detail.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
 }
@@ -142,17 +144,17 @@ function renderCase() {
     var fig = document.createElement("button");
     fig.className = "case-item";
     fig.innerHTML = '<span class="pin"></span><img src="' + item.src + '" alt="' + item.cap + '" loading="lazy"><span class="case-cap">' + item.cap + '<span class="case-no">FRAME ' + String(i + 1).padStart(2, "0") + "</span></span>";
-    fig.addEventListener("click", function () { showScreen("specimens"); openSpecimen(item.char); });
+    fig.addEventListener("click", function () { showScreen("specimens"); fxOpen(item.char); });
     grid.appendChild(fig);
   });
 }
 
-document.getElementById("enterBtn").addEventListener("click", function () { enterRoom("specimens"); });
+document.getElementById("enterBtn").addEventListener("click", function () { playWipe("#c9a227", function () { enterRoom("specimens"); }, false); });
 document.querySelectorAll("[data-open-char]").forEach(function (el) {
   el.addEventListener("click", function () {
     var id = el.getAttribute("data-open-char");
     if (document.getElementById("room").hidden) { enterRoom("specimens", id); }
-    else { showScreen("specimens"); openSpecimen(id); }
+    else { showScreen("specimens"); fxOpen(id); }
   });
 });
 document.querySelectorAll(".drawer-tabs .tab").forEach(function (btn) {
@@ -163,3 +165,59 @@ document.getElementById("sideNoel").addEventListener("click", function () { curr
 
 renderDual();
 renderCase();
+
+/* ===== AFTERIMAGE-style FX layer (v5) ===== */
+var viewedMap = {};
+try { viewedMap = JSON.parse(localStorage.getItem("butterflySpecimenViewedV5") || "{}"); } catch (e) { viewedMap = {}; }
+function updateSync() {
+  var n = 0;
+  if (viewedMap.alma) n++;
+  if (viewedMap.noel) n++;
+  var el = document.getElementById("syncLabel");
+  if (el) el.textContent = "LABEL SYNC " + Math.round(n / 2 * 100) + "%";
+}
+function playWipe(color, midFn, back) {
+  var wipe = document.getElementById("transitionWipe");
+  wipe.style.background = color;
+  wipe.classList.remove("play-open", "play-back");
+  void wipe.offsetWidth;
+  wipe.classList.add(back ? "play-back" : "play-open");
+  setTimeout(function () { if (midFn) midFn(); }, 340);
+  setTimeout(function () { wipe.classList.remove("play-open", "play-back"); }, 820);
+}
+function fxOpen(id) {
+  var c = characters[id];
+  if (!c) return;
+  var splash = document.getElementById("splashOverlay");
+  document.getElementById("splashMeta").textContent = c.no + " — OPENING";
+  var nameEl = document.getElementById("splashName");
+  nameEl.textContent = c.en;
+  nameEl.style.color = c.color;
+  document.getElementById("splashSub").textContent = c.name + " — " + c.role;
+  playWipe(c.color, function () {
+    openSpecimen(id);
+    splash.classList.add("show");
+    setTimeout(function () { splash.classList.remove("show"); }, 620);
+  }, false);
+}
+/* intro */
+(function () {
+  var overlay = document.getElementById("introOverlay");
+  var pct = document.getElementById("introPct");
+  var fill = document.getElementById("introBarFill");
+  var n = 0;
+  var timer = setInterval(function () {
+    n += Math.floor(Math.random() * 18) + 9;
+    if (n >= 100) { n = 100; clearInterval(timer); setTimeout(function () { overlay.classList.add("done"); setTimeout(function () { overlay.style.display = "none"; }, 600); }, 200); }
+    if (pct) pct.textContent = n + "%";
+    if (fill) fill.style.width = n + "%";
+  }, 100);
+})();
+/* clock */
+setInterval(function () {
+  var d = new Date();
+  function p(x) { return String(x).padStart(2, "0"); }
+  var el = document.getElementById("clock");
+  if (el) el.textContent = p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+}, 1000);
+updateSync();
