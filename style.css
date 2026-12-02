@@ -241,3 +241,4 @@ a{color:#c4000f;}
   .cell-long{grid-column:1 / -1;}
   .spec-detail-head h3{font-size:36px;}
 }
+.cell-wide{grid-column:1 / -1;}

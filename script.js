@@ -103,7 +103,8 @@ function openSpecimen(id) {
   updateSync();
   var detail = document.getElementById("specDetail");
   var cellsHtml = c.rows.map(function (r, i) {
-    var long = (r[0] === "背景" || r[0] === "関係" || r[0] === "現在の状態") ? " cell-long" : "";
+    var long = (r[0] === "背景" || r[0] === "関係") ? " cell-long" : "";
+    if (r[0] === "現在の状態") long += " cell-wide";
     var stopped = (r[0] === "現在の状態" && c.stopped) ? " cell-stopped" : "";
     return '<div class="label-cell reveal' + long + stopped + '" style="transition-delay:' + (i * 60) + 'ms">' +
       '<p class="label-cell-head">' + (FIELD_EN[r[0]] || "") + ' <span>/ ' + r[0] + '</span></p>' +
