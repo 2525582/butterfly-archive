@@ -1,7 +1,7 @@
 var characters = {
   alma: {
     id: "alma", no: "SPECIMEN No.003", name: "アルマ", en: "ALMA",
-    role: "THE CHOSEN — 選ばれた者", color: "#7fae1e",
+    role: "THE CHOSEN — 選ばれた者", color: "#7fae1e", ui: "#ff1e1e", ink: "#c4000f",
     img: "images/alma.jpg",
     catch: "「今度こそ、あなたに好きだと伝えたい。」",
     status: "現在も記録は続いている",
@@ -19,7 +19,7 @@ var characters = {
   },
   noel: {
     id: "noel", no: "SPECIMEN No.004", name: "ノエル", en: "NOEL",
-    role: "THE FORGOTTEN — 忘れられた者", color: "#7d9cc4",
+    role: "THE FORGOTTEN — 忘れられた者", color: "#7d9cc4", ui: "#f2f2f2", ink: "#555c60",
     img: "images/noel.jpg",
     catch: "「もう、誰も私を見ていない。」",
     status: "記録は3年前で止まっている",
@@ -107,7 +107,7 @@ function openSpecimen(id) {
     '<img src="' + c.img + '" alt="' + c.name + '">' +
     '<div><p class="spec-no">' + c.no + " — " + c.en + "</p>" +
     '<h3>' + c.name + "</h3>" +
-    '<p class="spec-role" style="color:' + c.color + '">' + c.role + "</p>" +
+    '<p class="spec-role" style="color:' + c.ink + '">' + c.role + "</p>" +
     '<p class="spec-catch-big">' + c.catch + "</p>" +
     '<p class="spec-status ' + (c.stopped ? "status-stopped" : "status-alive") + '">状態：' + c.status + "</p></div></div>" +
     '<table class="label-table">' + rowsHtml + "</table>";
@@ -149,7 +149,7 @@ function renderCase() {
   });
 }
 
-document.getElementById("enterBtn").addEventListener("click", function () { playWipe("#c9a227", function () { enterRoom("specimens"); }, false); });
+document.getElementById("enterBtn").addEventListener("click", function () { playWipe("#e60012", function () { enterRoom("specimens"); }, false); });
 document.querySelectorAll("[data-open-char]").forEach(function (el) {
   el.addEventListener("click", function () {
     var id = el.getAttribute("data-open-char");
@@ -192,9 +192,9 @@ function fxOpen(id) {
   document.getElementById("splashMeta").textContent = c.no + " — OPENING";
   var nameEl = document.getElementById("splashName");
   nameEl.textContent = c.en;
-  nameEl.style.color = c.color;
+  nameEl.style.color = c.ui;
   document.getElementById("splashSub").textContent = c.name + " — " + c.role;
-  playWipe(c.color, function () {
+  playWipe(c.ui, function () {
     openSpecimen(id);
     splash.classList.add("show");
     setTimeout(function () { splash.classList.remove("show"); }, 620);
