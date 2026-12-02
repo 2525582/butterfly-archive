@@ -290,3 +290,11 @@ a{color:#c4000f;}
 /* ===== v13 : huge name specificity fix ===== */
 #specDetail h3.spec-en-huge{font-size:clamp(72px,15vw,132px);}
 @media (max-width:640px){ #specDetail h3.spec-en-huge{font-size:84px;} }
+
+/* ===== v14 : smaller grid text on phones ===== */
+@media (max-width:640px){
+  #specDetail{padding:20px 14px 24px;}
+  .label-cell{padding:13px 12px 15px;}
+  .label-cell-body{font-size:13px !important; line-height:1.9 !important;}
+  .label-cell-head{font-size:9.5px !important; margin-bottom:9px;}
+}
