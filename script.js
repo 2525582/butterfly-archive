@@ -84,8 +84,9 @@ function showScreen(name) {
   document.querySelectorAll(".screen").forEach(function (s) { s.classList.remove("active"); });
   var t = document.getElementById("screen-" + name);
   if (t) t.classList.add("active");
+  var tabName = (name === "specimen") ? "specimens" : name;
   document.querySelectorAll(".drawer-tabs .tab").forEach(function (b) {
-    b.classList.toggle("active", b.getAttribute("data-screen") === name);
+    b.classList.toggle("active", b.getAttribute("data-screen") === tabName);
   });
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -121,11 +122,10 @@ function openSpecimen(id) {
     '<p class="spec-catch-big spec-catch-dark">' + c.catch + "</p>" +
     '<p class="spec-status ' + (c.stopped ? "status-stopped" : "status-alive") + '">状態：' + c.status + "</p></div></div>" +
     '<div class="label-grid">' + cellsHtml + "</div>";
-  detail.hidden = false;
+  showScreen("specimen");
   document.getElementById("closeSpec").addEventListener("click", function () {
-    playWipe("#0b100c", function () { detail.hidden = true; window.scrollTo(0, 0); }, true);
+    playWipe("#0b100c", function () { showScreen("specimens"); }, true);
   });
-  setTimeout(function () { detail.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
   observeReveals();
 }
 
