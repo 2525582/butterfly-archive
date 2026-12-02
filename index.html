@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUTTERFLY ARCHIVE — アルマとノエル</title>
+<meta name="description" content="双子の姉妹、アルマとノエルの専用アーカイブ。蝶の力に選ばれた者と、忘れられた者。その記録。">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<!-- COVER -->
+<div id="cover">
+  <div class="cover-bg">
+    <img class="cover-img cover-img-alma" src="images/alma.jpg" alt="">
+    <img class="cover-img cover-img-noel" src="images/noel.jpg" alt="">
+    <div class="cover-shade"></div>
+  </div>
+  <div class="cover-inner">
+    <p class="cover-kicker">TWIN RECORD — 003 / 004</p>
+    <h1 class="cover-title">BUTTERFLY<br>ARCHIVE</h1>
+    <p class="cover-sub">アルマ と ノエル — 蝶の双子の記録</p>
+    <p class="cover-lines">
+      <span class="line-alma">「今度こそ、あなたに好きだと伝えたい。」</span>
+      <span class="line-noel">「もう、誰も私を見ていない。」</span>
+    </p>
+    <button id="enterBtn" class="enter-btn">ENTER<span class="enter-btn-jp">記録を開く</span></button>
+    <p class="cover-note">このサイトは、双子の姉妹アルマとノエルについて説明する専用アーカイブです。</p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" hidden>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-main">BUTTERFLY ARCHIVE</span>
+        <span class="logo-sub">アルマ と ノエル</span>
+      </div>
+      <nav class="main-nav" id="mainNav">
+        <button data-screen="home" class="nav-btn active">TOP</button>
+        <button data-screen="characters" class="nav-btn">CHARACTERS</button>
+        <button data-screen="story" class="nav-btn">STORY</button>
+        <button data-screen="world" class="nav-btn">WORLD</button>
+        <button data-screen="quotes" class="nav-btn">QUOTES</button>
+        <button data-screen="gallery" class="nav-btn">GALLERY</button>
+        <button data-screen="links" class="nav-btn">LINKS</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="screen active" id="screen-home">
+      <div class="hero">
+        <div class="hero-card hero-card-alma" data-open-char="alma">
+          <img src="images/alma.jpg" alt="アルマ">
+          <div class="hero-card-info">
+            <p class="record-no">RECORD / 003 — THE CHOSEN</p>
+            <h2>アルマ</h2>
+            <p class="hero-catch">「今度こそ、あなたに好きだと伝えたい。」</p>
+          </div>
+        </div>
+        <div class="hero-center">
+          <p class="hero-center-main">双子として生まれ、<br>蝶の力に運命を分けられた二人。</p>
+          <p class="hero-center-sub">一方の力は強くなりすぎ、一方の力は消えていった。<br>これは、選ばれた者と忘れられた者の記録。</p>
+          <div class="hero-links">
+            <button class="ghost-btn" data-goto="characters">二人の詳細を見る</button>
+            <button class="ghost-btn" data-goto="story">二人の物語を読む</button>
+          </div>
+        </div>
+        <div class="hero-card hero-card-noel" data-open-char="noel">
+          <img src="images/noel.jpg" alt="ノエル">
+          <div class="hero-card-info">
+            <p class="record-no">RECORD / 004 — THE FORGOTTEN</p>
+            <h2>ノエル</h2>
+            <p class="hero-catch">「もう、誰も私を見ていない。」</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <div class="panel">
+          <h3 class="panel-title">このアーカイブについて</h3>
+          <p>アルマとノエルは、CHARACTER ARCHIVE — AFTERIMAGE に記録された双子の姉妹です。このサイトは二人のためだけの専用アーカイブとして、外見・性格・能力・背景・関係を一か所にまとめています。</p>
+        </div>
+        <div class="panel panel-alma">
+          <h3 class="panel-title">THE CHOSEN — 選ばれた者</h3>
+          <p>アルマ。蝶の力が異常なほど強くなり、世界でも屈指の力を持つ存在になった。けれど一番伝えたかった言葉だけを、伝えられないまま抱え続けている。</p>
+        </div>
+        <div class="panel panel-noel">
+          <h3 class="panel-title">THE FORGOTTEN — 忘れられた者</h3>
+          <p>ノエル。蝶を象徴する存在として生まれ、愛されて育った。けれど力は弱まり続け、周囲から忘れられたような存在になり、3年前にこの世を去った。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARACTERS -->
+    <section class="screen" id="screen-characters">
+      <h2 class="screen-title">CHARACTERS<span>二人の記録</span></h2>
+      <div id="charList" class="char-list"></div>
+      <div id="charDetail" class="char-detail" hidden></div>
+    </section>
+
+    <!-- STORY -->
+    <section class="screen" id="screen-story">
+      <h2 class="screen-title">STORY<span>双子の物語</span></h2>
+      <div class="timeline">
+        <div class="tl-item"><p class="tl-phase">01 — 生成</p><h3>双子として生まれた二人</h3><p>アルマとノエルは、双子として「生成」された存在。生まれたときから、二人ともこの世界の象徴である蝶の力を持っていた。幼い頃は何をするにも一緒で、互いに支え合う、誰よりも仲の良い姉妹だった。</p></div>
+        <div class="tl-item"><p class="tl-phase">02 — 幼少期</p><h3>愛されていた日々</h3><p>ノエルは蝶の力で周囲から愛され、明るく人懐っこい少女だった。アルマにとってもノエルは一番大切な存在で、二人で過ごす穏やかな時間が当たり前に続いていくはずだった。</p></div>
+        <div class="tl-item tl-turn"><p class="tl-phase">03 — 力の偏り</p><h3>分かれていく運命</h3><p>やがて、力の成長に差が生まれる。ノエルの蝶の力は弱まる一方で、対照的にアルマの力だけが異常なほど強くなっていった。周囲の扱いも変わり始める。力を持つアルマは特別な存在として扱われ、力を失っていくノエルは次第に遠ざけられていった。</p></div>
+        <div class="tl-item"><p class="tl-phase">04 — 距離</p><h3>伝えられなかった言葉</h3><p>ノエルは気持ちを表に出すことが少なくなり、静かに日常が変わっていくことに耐えた。アルマはノエルのことが大好きだったのに、大切な相手ほど素直になれず、その気持ちを伝えることができないままだった。ノエルは最後まで、アルマが自分にどのような感情を抱いていたのかを知ることはなかった。</p></div>
+        <div class="tl-item tl-dark"><p class="tl-phase">05 — 3年前</p><h3>別れ</h3><p>ノエルは3年前に死亡した。かつて愛されていた少女は、周囲から忘れられたような存在になって、その生涯を閉じた。</p></div>
+        <div class="tl-item tl-now"><p class="tl-phase">06 — 現在</p><h3>残された者の後悔</h3><p>アルマは今もノエルを心から愛し、失ったことを受け入れられずにいる。自分の気持ちに気づけなかったあの日と、伝えられなかった言葉への後悔を抱え続けながら、叶うことならもう一度一緒に過ごしたいと願っている。</p><p class="tl-quote">「今度こそ、あなたに好きだと伝えたい。」</p></div>
+      </div>
+    </section>
+
+    <!-- WORLD -->
+    <section class="screen" id="screen-world">
+      <h2 class="screen-title">WORLD<span>蝶の力と世界</span></h2>
+      <div class="world-grid">
+        <div class="panel world-panel">
+          <h3 class="panel-title">蝶の力とは</h3>
+          <p>蝶は、この世界の象徴とされる存在。その力を生まれながらに持つ者は特別な存在として扱われる。アルマとノエルは、その蝶の力を分け合うようにして双子として生まれた。</p>
+        </div>
+        <div class="panel world-panel">
+          <h3 class="panel-title">アルマの力</h3>
+          <p>蝶の力を操る能力。蝶の鱗粉を利用した幻惑や感覚への干渉、空間を彩るような光の操作ができる。その力は成長とともに異常なほど強くなり、今では世界でも屈指の力を持つ存在となった。</p>
+        </div>
+        <div class="panel world-panel">
+          <h3 class="panel-title">ノエルの力</h3>
+          <p>蝶を象徴する力。かつては蝶を生み出し自由に操り、蝶を通じて周囲の感情や気配を感じ取ることもできた。しかし力の衰退とともに能力の大半を失い、どこまで残っていたのかは今も不明のままである。</p>
+        </div>
+        <div class="panel world-panel">
+          <h3 class="panel-title">力の偏りという運命</h3>
+          <p>双子の力は連動するように明暗が分かれた。一方が強くなれば、もう一方は弱くなっていく。その偏りが二人の立場も、周囲との距離も、やがて人生そのものも変えてしまった。このアーカイブに残る記録の多くは、その偏りの結果として生まれたものである。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTES -->
+    <section class="screen" id="screen-quotes">
+      <h2 class="screen-title">QUOTES<span>二人の声</span></h2>
+      <div class="quotes-grid">
+        <button class="quote-card quote-alma" data-open-char="alma">
+          <p class="quote-text">「今度こそ、あなたに好きだと伝えたい。」</p>
+          <p class="quote-name">アルマ — RECORD / 003</p>
+          <p class="quote-note">伝えられなかった言葉を、今も抱え続けている。</p>
+        </button>
+        <button class="quote-card quote-noel" data-open-char="noel">
+          <p class="quote-text">「もう、誰も私を見ていない。」</p>
+          <p class="quote-name">ノエル — RECORD / 004</p>
+          <p class="quote-note">忘れられていく中で残された声。</p>
+        </button>
+      </div>
+      <div class="panel quotes-panel">
+        <h3 class="panel-title">二人の言葉について</h3>
+        <p>アルマの言葉は、失った相手へ向けた「今度こそ」という後悔と願い。ノエルの言葉は、力を失い、周囲の視線から消えていく中で残された静かな声。二つの言葉は、双子の物語そのものを表しています。</p>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="screen" id="screen-gallery">
+      <h2 class="screen-title">GALLERY<span>二人の姿</span></h2>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- LINKS -->
+    <section class="screen" id="screen-links">
+      <h2 class="screen-title">LINKS<span>つながる記録</span></h2>
+      <div class="links-list">
+        <a class="link-card" href="https://2525582.github.io/afterimage/" target="_blank" rel="noopener">
+          <p class="link-name">CHARACTER ARCHIVE — AFTERIMAGE</p>
+          <p class="link-desc">全キャラまとめサイト。アルマとノエルは RECORD 003 / 004 として記録されている。本アーカイブの設定の出典。</p>
+        </a>
+        <a class="link-card" href="https://2525582.github.io/fragment/" target="_blank" rel="noopener">
+          <p class="link-name">FRAGMENT — 残像の欠片</p>
+          <p class="link-desc">ノエルが残した欠片をたどる、連携する探索の記録。欠片の記録はこちらから。</p>
+        </a>
+      </div>
+      <div class="panel about-panel">
+        <h3 class="panel-title">ABOUT</h3>
+        <p>BUTTERFLY ARCHIVE は、ぱんだ の創作キャラクター、アルマとノエルについて説明する専用サイトです。収録記録：2 RECORDS ／ 2 VOICES ／ 8 FRAMES。</p>
+        <p class="about-credit">Created by ぱんだ</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>BUTTERFLY ARCHIVE — アルマとノエル</p>
+    <p class="footer-credit">Created by ぱんだ</p>
+  </footer>
+</div>
+
+<script src="script.js?v=1"></script>
+</body>
+</html>
