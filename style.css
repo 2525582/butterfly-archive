@@ -242,3 +242,11 @@ a{color:#c4000f;}
   .spec-detail-head h3{font-size:36px;}
 }
 .cell-wide{grid-column:1 / -1;}
+
+/* ===== v10 : no empty grid holes ===== */
+.label-grid{grid-auto-flow:row;}
+.label-cell-head span{white-space:nowrap;}
+@media (max-width:640px){
+  .cell-long{grid-column:auto;}
+  .label-cell-head{font-size:10px !important; letter-spacing:.16em; line-height:1.8;}
+}
