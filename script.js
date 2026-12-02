@@ -90,6 +90,11 @@ function showScreen(name) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+var FIELD_EN = {
+  "外見": "APPEARANCE", "性格": "PERSONALITY", "背景": "BACKGROUND", "能力": "ABILITY",
+  "好き": "LIKES", "苦手": "DISLIKES", "関係": "RELATIONSHIP",
+  "テーマカラー": "THEME COLOR", "現在の状態": "CURRENT STATUS"
+};
 function openSpecimen(id) {
   var c = characters[id];
   if (!c) return;
@@ -97,25 +102,30 @@ function openSpecimen(id) {
   try { localStorage.setItem("butterflySpecimenViewedV5", JSON.stringify(viewedMap)); } catch (e) {}
   updateSync();
   var detail = document.getElementById("specDetail");
-  var rowsHtml = c.rows.map(function (r) {
-    return "<tr><th>" + r[0] + "</th><td>" + r[1] + "</td></tr>";
+  var cellsHtml = c.rows.map(function (r, i) {
+    var long = (r[0] === "背景" || r[0] === "関係" || r[0] === "現在の状態") ? " cell-long" : "";
+    var stopped = (r[0] === "現在の状態" && c.stopped) ? " cell-stopped" : "";
+    return '<div class="label-cell reveal' + long + stopped + '" style="transition-delay:' + (i * 60) + 'ms">' +
+      '<p class="label-cell-head">' + (FIELD_EN[r[0]] || "") + ' <span>/ ' + r[0] + '</span></p>' +
+      '<p class="label-cell-body">' + r[1] + "</p></div>";
   }).join("");
   detail.innerHTML =
     '<span class="pin"></span>' +
-    '<button class="close-spec" id="closeSpec">標本一覧に戻る</button>' +
+    '<button class="close-spec close-spec-dark" id="closeSpec">標本一覧に戻る</button>' +
     '<div class="spec-detail-head">' +
     '<img src="' + c.img + '" alt="' + c.name + '">' +
-    '<div><p class="spec-no">' + c.no + " — " + c.en + "</p>" +
-    '<h3>' + c.name + "</h3>" +
-    '<p class="spec-role" style="color:' + c.ink + '">' + c.role + "</p>" +
-    '<p class="spec-catch-big">' + c.catch + "</p>" +
+    '<div><p class="spec-no spec-no-dark">' + c.no + " — " + c.en + "</p>" +
+    '<h3 class="spec-name-dark">' + c.name + "</h3>" +
+    '<p class="spec-role" style="color:' + c.ui + '">' + c.role + "</p>" +
+    '<p class="spec-catch-big spec-catch-dark">' + c.catch + "</p>" +
     '<p class="spec-status ' + (c.stopped ? "status-stopped" : "status-alive") + '">状態：' + c.status + "</p></div></div>" +
-    '<table class="label-table">' + rowsHtml + "</table>";
+    '<div class="label-grid">' + cellsHtml + "</div>";
   detail.hidden = false;
   document.getElementById("closeSpec").addEventListener("click", function () {
     playWipe("#0b100c", function () { detail.hidden = true; window.scrollTo(0, 0); }, true);
   });
   setTimeout(function () { detail.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+  observeReveals();
 }
 
 var currentSide = "alma";
@@ -135,6 +145,8 @@ function renderDual() {
   });
   document.getElementById("sideAlma").classList.toggle("active", currentSide === "alma");
   document.getElementById("sideNoel").classList.toggle("active", currentSide === "noel");
+  document.querySelectorAll("#dualList .dual-card").forEach(function (el) { el.classList.add("reveal"); });
+  observeReveals();
 }
 
 function renderCase() {
@@ -145,6 +157,7 @@ function renderCase() {
     fig.className = "case-item";
     fig.innerHTML = '<span class="pin"></span><img src="' + item.src + '" alt="' + item.cap + '" loading="lazy"><span class="case-cap">' + item.cap + '<span class="case-no">FRAME ' + String(i + 1).padStart(2, "0") + "</span></span>";
     fig.addEventListener("click", function () { showScreen("specimens"); fxOpen(item.char); });
+    fig.classList.add("reveal");
     grid.appendChild(fig);
   });
 }
@@ -165,6 +178,7 @@ document.getElementById("sideNoel").addEventListener("click", function () { curr
 
 renderDual();
 renderCase();
+observeReveals();
 
 /* ===== AFTERIMAGE-style FX layer (v5) ===== */
 var viewedMap = {};
@@ -221,3 +235,23 @@ setInterval(function () {
   if (el) el.textContent = p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
 }, 1000);
 updateSync();
+
+/* ===== scroll reveal (v7) ===== */
+var revealObserver = null;
+function observeReveals() {
+  var els = document.querySelectorAll(".reveal:not(.inview)");
+  if (!("IntersectionObserver" in window)) {
+    els.forEach(function (el) { el.classList.add("inview"); });
+    return;
+  }
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("inview"); revealObserver.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  }
+  els.forEach(function (el) { revealObserver.observe(el); });
+}
+document.querySelectorAll(".specimen-card, .paper-card, .case-item, .screen-head").forEach(function (el) { el.classList.add("reveal"); });
+observeReveals();
