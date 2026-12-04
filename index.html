@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Shippori+Mincho:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <div class="intro" id="introOverlay" aria-hidden="true">
@@ -39,35 +39,7 @@
 <div id="cover">
   <p class="case-no">CASE No. 003-004 — TWIN SPECIMENS</p>
   <div class="cover-giant" aria-hidden="true">SPECIMEN</div>
-  <div class="wings" aria-hidden="true">
-    <svg class="butterfly" viewBox="0 0 340 230" role="img" aria-label="赤と白の蝶">
-      <defs>
-        <linearGradient id="wingRed" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#ff4d4d"/><stop offset=".55" stop-color="#e60012"/><stop offset="1" stop-color="#8f000b"/>
-        </linearGradient>
-        <linearGradient id="wingWhite" x1="1" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e9e9e9"/><stop offset="1" stop-color="#a9a9a9"/>
-        </linearGradient>
-      </defs>
-      <g class="bf-left">
-        <path d="M168 62 C118 8 38 2 24 44 C12 80 66 100 164 88 Z" fill="url(#wingRed)"/>
-        <path d="M166 100 C104 92 44 108 54 146 C62 176 128 168 166 124 Z" fill="url(#wingRed)" opacity=".92"/>
-        <path d="M160 70 C120 34 74 24 44 40 M162 82 C116 66 72 66 40 76 M164 108 C124 104 84 112 66 128" stroke="rgba(0,0,0,.28)" stroke-width="2.5" fill="none"/>
-        <circle cx="66" cy="52" r="7" fill="rgba(255,255,255,.5)"/><circle cx="92" cy="132" r="5" fill="rgba(0,0,0,.3)"/>
-      </g>
-      <g transform="translate(340,0) scale(-1,1)">
-        <path d="M168 62 C118 8 38 2 24 44 C12 80 66 100 164 88 Z" fill="url(#wingWhite)"/>
-        <path d="M166 100 C104 92 44 108 54 146 C62 176 128 168 166 124 Z" fill="url(#wingWhite)" opacity=".94"/>
-        <path d="M160 70 C120 34 74 24 44 40 M162 82 C116 66 72 66 40 76 M164 108 C124 104 84 112 66 128" stroke="rgba(0,0,0,.18)" stroke-width="2.5" fill="none"/>
-        <circle cx="66" cy="52" r="7" fill="rgba(230,0,18,.35)"/><circle cx="92" cy="132" r="5" fill="rgba(0,0,0,.22)"/>
-      </g>
-      <path d="M170 44 C160 26 146 14 132 8 M170 44 C180 26 194 14 208 8" stroke="#d8d8d8" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <circle cx="131" cy="7" r="4" fill="#d8d8d8"/><circle cx="209" cy="7" r="4" fill="#d8d8d8"/>
-      <ellipse cx="170" cy="52" rx="10" ry="11" fill="#151515"/>
-      <ellipse cx="170" cy="112" rx="8" ry="52" fill="#1b1b1b"/>
-      <path d="M163 84 h14 M163 104 h14 M164 124 h12" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
-    </svg>
-  </div>
+  <div class="wings" aria-hidden="true"><img class="cover-butterfly" src="images/butterfly-cover.jpg" alt=""></div>
   <h1 class="cover-title">蝶の標本室</h1>
   <p class="cover-en">BUTTERFLY SPECIMEN ROOM</p>
   <p class="cover-lead">ここには、双子の蝶が二頭だけ収められている。<br>一頭は今も鮮やかに、一頭の記録は3年前に止まったまま。</p>
@@ -94,21 +66,23 @@
       <button data-screen="about" class="tab">標本室について</button>
     </nav>
   </header>
+  <div class="room-marquee" aria-hidden="true"><div class="marquee-track"><span>BUTTERFLY SPECIMEN ROOM — ALMA &amp; NOEL — SPECIMEN No.003 / No.004 — ONE RECORD STOPPED — </span><span>BUTTERFLY SPECIMEN ROOM — ALMA &amp; NOEL — SPECIMEN No.003 / No.004 — ONE RECORD STOPPED — </span></div></div>
 
   <main>
     <!-- SPECIMENS -->
     <section class="screen active" id="screen-specimens">
       <div class="screen-head">
-        <p class="head-en">SPECIMENS</p><h2>標本一覧</h2>
+        <p class="head-eyebrow"><span class="eyebrow-line"></span>SECTION 01 — SPECIMEN INDEX</p><p class="head-en">SPECIMENS</p><h2>標本一覧</h2>
         <p>収められているのは二頭だけ。ラベルを押すと、その標本の詳しい記録が開きます。</p>
       </div>
+      <div class="index-toolbar"><span>SPECIMEN INDEX</span><span class="toolbar-rule"></span><span><b>02</b> SPECIMENS</span><span class="toolbar-open">SELECT A LABEL</span></div>
       <div class="specimen-pair">
         <button class="specimen-card specimen-alma" data-open-char="alma">
           <span class="pin"></span>
           <img src="images/alma.jpg" alt="アルマ">
           <span class="spec-label">
             <span class="spec-no">SPECIMEN No.003</span>
-            <span class="spec-name">アルマ</span>
+            <span class="spec-en">ALMA</span><span class="spec-name">アルマ</span>
             <span class="spec-role">THE CHOSEN — 選ばれた者</span>
             <span class="spec-catch">「今度こそ、あなたに好きだと伝えたい。」</span>
             <span class="spec-status status-alive">状態：現在も記録は続いている</span>
@@ -120,7 +94,7 @@
           <img src="images/noel.jpg" alt="ノエル">
           <span class="spec-label">
             <span class="spec-no">SPECIMEN No.004</span>
-            <span class="spec-name">ノエル</span>
+            <span class="spec-en">NOEL</span><span class="spec-name">ノエル</span>
             <span class="spec-role">THE FORGOTTEN — 忘れられた者</span>
             <span class="spec-catch">「もう、誰も私を見ていない。」</span>
             <span class="spec-status status-stopped">状態：記録は3年前で止まっている</span>
@@ -138,7 +112,7 @@
     <!-- DUAL RECORD -->
     <section class="screen" id="screen-dual">
       <div class="screen-head">
-        <p class="head-en">DUAL <em>RECORD</em></p><h2>両面記録</h2>
+        <p class="head-eyebrow"><span class="eyebrow-line"></span>SECTION 02 — DUAL RECORD</p><p class="head-en">DUAL <em>RECORD</em></p><h2>両面記録</h2>
         <p>同じ出来事にも、表と裏がある。表面はアルマの記録、裏面はノエルの記録。切り替えて、両方から読んでください。</p>
       </div>
       <div class="side-switch" role="tablist">
@@ -151,7 +125,7 @@
     <!-- CASE / GALLERY -->
     <section class="screen" id="screen-case">
       <div class="screen-head">
-        <p class="head-en">SPECIMEN <em>CASE</em></p><h2>標本ケース</h2>
+        <p class="head-eyebrow"><span class="eyebrow-line"></span>SECTION 03 — SPECIMEN CASE</p><p class="head-en">SPECIMEN <em>CASE</em></p><h2>標本ケース</h2>
         <p>二人の姿を収めたケース。写真を押すと、その子の標本記録が開きます。</p>
       </div>
       <div class="case-grid" id="caseGrid"></div>
@@ -160,7 +134,7 @@
     <!-- ABOUT -->
     <section class="screen" id="screen-about">
       <div class="screen-head">
-        <p class="head-en">ABOUT <em>THE ROOM</em></p><h2>標本室について</h2>
+        <p class="head-eyebrow"><span class="eyebrow-line"></span>SECTION 04 — ABOUT THE ROOM</p><p class="head-en">ABOUT <em>THE ROOM</em></p><h2>標本室について</h2>
         <p>この部屋の成り立ちと、つながる記録について。</p>
       </div>
       <article class="paper-card about-card">
@@ -181,7 +155,7 @@
   </main>
 
   <footer class="room-footer">
-    <p>蝶の標本室 — BUTTERFLY SPECIMEN ROOM</p>
+    <p>蝶の標本室 — BUTTERFLY SPECIMEN ROOM <i>EST. ARCHIVE</i></p>
     <p>Created by ぱんだ</p>
   </footer>
 </div>
