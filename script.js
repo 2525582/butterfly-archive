@@ -96,13 +96,16 @@ var FIELD_EN = {
   "好き": "LIKES", "苦手": "DISLIKES", "関係": "RELATIONSHIP",
   "テーマカラー": "THEME COLOR", "現在の状態": "CURRENT STATUS"
 };
+var currentSpecId = null;
 function openSpecimen(id) {
   var c = characters[id];
   if (!c) return;
+  currentSpecId = id;
   viewedMap[id] = true;
   try { localStorage.setItem("butterflySpecimenViewedV5", JSON.stringify(viewedMap)); } catch (e) {}
   updateSync();
   var detail = document.getElementById("specDetail");
+  detail.classList.toggle("is-stopped", !!c.stopped);
   var cellsHtml = c.rows.map(function (r, i) {
     var long = (r[0] === "背景" || r[0] === "関係") ? " cell-long" : "";
     if (r[0] === "現在の状態") long += " cell-wide";
@@ -127,9 +130,21 @@ function openSpecimen(id) {
     '<p class="spec-foot">BUTTERFLY SPECIMEN ROOM <span>' + c.no + '</span></p>';
   showScreen("specimen");
   document.getElementById("closeSpec").addEventListener("click", function () {
-    playWipe("#0b100c", function () { showScreen("specimens"); }, true);
+    var wasStopped = !!(currentSpecId && characters[currentSpecId] && characters[currentSpecId].stopped);
+    var label = wasStopped ? "RECORD STOPPED — 記録は、ここで止まっている" : "REWINDING RECORD — 記録を巻き戻しています";
+    playWipe("#050505", function () {
+      showScreen("specimens");
+      if (wasStopped) {
+        ghostNoelCard();
+        freezeClock(3000);
+        setTimeout(function () { showWhisper("「もう、誰も私を見ていない。」", true); }, 900);
+      } else {
+        flickerOnce();
+      }
+    }, true, label);
   });
   observeReveals();
+  if (c.stopped) setTimeout(function () { showWhisper("「もう、誰も私を見ていない。」", true); }, 2000);
 }
 
 var currentSide = "alma";
@@ -187,21 +202,26 @@ observeReveals();
 /* ===== AFTERIMAGE-style FX layer (v5) ===== */
 var viewedMap = {};
 try { viewedMap = JSON.parse(localStorage.getItem("butterflySpecimenViewedV5") || "{}"); } catch (e) { viewedMap = {}; }
+var syncPctText = "LABEL SYNC 0%";
 function updateSync() {
   var n = 0;
   if (viewedMap.alma) n++;
   if (viewedMap.noel) n++;
   var el = document.getElementById("syncLabel");
-  if (el) el.textContent = "LABEL SYNC " + Math.round(n / 2 * 100) + "%";
+  syncPctText = "LABEL SYNC " + Math.round(n / 2 * 100) + "%";
+  if (el) el.textContent = syncPctText;
 }
-function playWipe(color, midFn, back) {
+function playWipe(color, midFn, back, labelText) {
   var wipe = document.getElementById("transitionWipe");
   wipe.style.background = color;
-  wipe.classList.remove("play-open", "play-back");
+  wipe.classList.remove("play-open", "play-back", "show-label");
+  var lbl = document.getElementById("wipeLabel");
+  if (lbl) lbl.textContent = labelText || "";
   void wipe.offsetWidth;
   wipe.classList.add(back ? "play-back" : "play-open");
-  setTimeout(function () { if (midFn) midFn(); }, 340);
-  setTimeout(function () { wipe.classList.remove("play-open", "play-back"); }, 820);
+  if (labelText) wipe.classList.add("show-label");
+  setTimeout(function () { if (midFn) midFn(); }, back ? 560 : 340);
+  setTimeout(function () { wipe.classList.remove("play-open", "play-back", "show-label"); }, back ? 1240 : 820);
 }
 function fxOpen(id) {
   var c = characters[id];
@@ -210,12 +230,13 @@ function fxOpen(id) {
   document.getElementById("splashMeta").textContent = c.no + " — OPENING";
   var nameEl = document.getElementById("splashName");
   nameEl.textContent = c.en;
+  nameEl.setAttribute("data-text", c.en);
   nameEl.style.color = c.ui;
   document.getElementById("splashSub").textContent = c.name + " — " + c.role;
   playWipe(c.ui, function () {
     openSpecimen(id);
-    splash.classList.add("show");
-    setTimeout(function () { splash.classList.remove("show"); }, 620);
+    splash.classList.add("show", "glitching");
+    setTimeout(function () { splash.classList.remove("show", "glitching"); }, 820);
   }, false);
 }
 /* intro */
@@ -232,11 +253,12 @@ function fxOpen(id) {
   }, 100);
 })();
 /* clock */
+var clockFrozenText = null;
 setInterval(function () {
   var d = new Date();
   function p(x) { return String(x).padStart(2, "0"); }
   var el = document.getElementById("clock");
-  if (el) el.textContent = p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+  if (el) el.textContent = clockFrozenText || (p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds()));
 }, 1000);
 updateSync();
 
@@ -259,3 +281,73 @@ function observeReveals() {
 }
 document.querySelectorAll(".specimen-card, .paper-card, .case-item, .screen-head").forEach(function (el) { el.classList.add("reveal"); });
 observeReveals();
+
+/* ===== eerie staging (v16) ===== */
+function flickerOnce() {
+  document.body.classList.remove("flicker");
+  void document.body.offsetWidth;
+  document.body.classList.add("flicker");
+  setTimeout(function () { document.body.classList.remove("flicker"); }, 340);
+}
+function ghostNoelCard() {
+  var card = document.querySelector(".specimen-noel");
+  if (!card) return;
+  card.classList.add("ghosted");
+  setTimeout(function () { card.classList.remove("ghosted"); }, 3000);
+}
+function freezeClock(ms) {
+  var el = document.getElementById("clock");
+  if (!el) return;
+  clockFrozenText = el.textContent;
+  el.classList.add("frozen");
+  setTimeout(function () { clockFrozenText = null; el.classList.remove("frozen"); }, ms);
+}
+function glitchSync() {
+  var el = document.getElementById("syncLabel");
+  if (!el) return;
+  el.textContent = "LABEL SYNC ---%";
+  setTimeout(function () { el.textContent = syncPctText; }, 420);
+}
+var whisperLines = [
+  { t: "RECORD NOISE — No.004", voice: false },
+  { t: "LABEL SYNC …… CHECKING", voice: false },
+  { t: "……", voice: false },
+  { t: "「もう、誰も私を見ていない。」", voice: true },
+  { t: "「今度こそ、あなたに好きだと伝えたい。」", voice: true }
+];
+function showWhisper(text, voice) {
+  var w = document.getElementById("whisper");
+  if (!w) return;
+  w.textContent = text;
+  w.className = "whisper" + (voice ? " voice" : "");
+  var spots = [
+    { left: "5vw", bottom: "6vh" }, { right: "5vw", bottom: "10vh" },
+    { left: "6vw", top: "12vh" }, { right: "6vw", top: "16vh" }
+  ];
+  var sp = spots[Math.floor(Math.random() * spots.length)];
+  w.style.left = sp.left || "auto"; w.style.right = sp.right || "auto";
+  w.style.top = sp.top || "auto"; w.style.bottom = sp.bottom || "auto";
+  void w.offsetWidth;
+  w.classList.add("show");
+  setTimeout(function () { w.classList.remove("show"); }, 2600);
+}
+function ambientEerie() {
+  if (!document.hidden) {
+    var pick = ["flicker", "whisper", "sync", "twitch"][Math.floor(Math.random() * 4)];
+    if (pick === "flicker") { flickerOnce(); }
+    else if (pick === "sync") { glitchSync(); }
+    else if (pick === "twitch") {
+      var wv = document.querySelector(".wings");
+      var cover = document.getElementById("cover");
+      if (wv && cover && !cover.hidden) {
+        wv.classList.remove("twitch"); void wv.offsetWidth; wv.classList.add("twitch");
+        setTimeout(function () { wv.classList.remove("twitch"); }, 600);
+      }
+    } else {
+      var line = whisperLines[Math.floor(Math.random() * whisperLines.length)];
+      showWhisper(line.t, line.voice);
+    }
+  }
+  setTimeout(ambientEerie, 16000 + Math.random() * 16000);
+}
+setTimeout(ambientEerie, 9000);
