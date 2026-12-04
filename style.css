@@ -364,3 +364,8 @@ body.flicker #room, body.flicker #cover{animation:flickDim .14s steps(2) 2;}
   .toolbar-open{display:none;}
   .screen-head p{font-size:14px;}
 }
+
+/* ===== v18 : card EN name ink + active tab contrast ===== */
+.specimen-alma .spec-en{color:#c4000f;}
+.specimen-noel .spec-en{color:#3f464b;}
+.drawer-tabs .tab.active{background:#1a1a1a; color:#fff;}
